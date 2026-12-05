@@ -25,7 +25,7 @@ public class StatementService {
     public List<Posting> statement(String accountId, LocalDate periodStart, LocalDate nextPeriodStart) {
         return store.postingsFor(accountId).stream()
                 .filter(posting -> !posting.postedOn().isBefore(periodStart))
-                .filter(posting -> !posting.postedOn().isAfter(nextPeriodStart))
+                .filter(posting -> posting.postedOn().isBefore(nextPeriodStart))
                 .sorted(Comparator.comparing(Posting::postedOn).thenComparing(Posting::id))
                 .toList();
     }
