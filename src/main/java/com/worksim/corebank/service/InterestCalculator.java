@@ -21,7 +21,7 @@ public class InterestCalculator {
         BigDecimal principal = BigDecimal.valueOf(principalCents);
         long days = ChronoUnit.DAYS.between(from, to);
         BigDecimal total = principal.multiply(annualRate)
-                .divide(BigDecimal.valueOf(360), MathContext.DECIMAL128)
+                .divide(BigDecimal.valueOf(from.lengthOfYear()), MathContext.DECIMAL128)
                 .multiply(BigDecimal.valueOf(days));
         return total.setScale(0, RoundingMode.HALF_UP).longValueExact();
     }
